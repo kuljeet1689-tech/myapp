@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZANTI Firebase Admin</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#141e30,#243b55);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:95%;
+    max-width:420px;
+    padding:25px;
+    border-radius:20px;
+    background: rgba(255,255,255,0.08);
+    box-shadow:0 10px 40px rgba(0,0,0,0.6);
+    border:1px solid rgba(255,255,255,0.15);
+    color:white;
+}
+
+.profile{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.profile img{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid rgba(255,255,255,0.4);
+}
+
+.profile h2{
+    margin-top:15px;
+}
+
+.form-group{
+    margin:12px 0;
+}
+
+label{
+    font-size:12px;
+    color:#ccc;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    background: rgba(255,255,255,0.15);
+    color:white;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:20px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    background: linear-gradient(45deg,#00f2ff,#4facfe);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="profile">
+        <img src="https://i.postimg.cc/wTYmLJ2X/LS20260225194755.png">
+        <h2>Firebase Admin Panel</h2>
+    </div>
+
+    <div class="form-group">
+        <label>Game Url</label>
+        <input type="text" id="gameUrl">
+    </div>
+
+    <div class="form-group">
+        <label>Game Title</label>
+        <input type="text" id="gameTitle">
+    </div>
+
+    <div class="form-group">
+        <label>Recharge Url</label>
+        <input type="text" id="rechargeUrl">
+    </div>
+
+    <div class="form-group">
+        <label>Minimum Deposit Amount</label>
+        <input type="number" id="minDeposit">
+    </div>
+
+    <div class="form-group">
+        <label>Telegram Link</label>
+        <input type="text" id="telegram">
+    </div>
+
+    <button onclick="saveData()">UPDATE</button>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA0xV3JAscc0WcNAPawjIWXlg6TrweBtDg",
+  authDomain: "bs-store-36aa0.firebaseapp.com",
+  databaseURL: "https://bs-store-36aa0-default-rtdb.firebaseio.com",
+  projectId: "bs-store-36aa0",
+  storageBucket: "bs-store-36aa0.firebasestorage.app",
+  messagingSenderId: "830222601852",
+  appId: "1:830222601852:web:adminpanel123"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+window.saveData = function(){
+    const data = {
+        gameUrl: document.getElementById("gameUrl").value,
+        gameTitle: document.getElementById("gameTitle").value,
+        rechargeUrl: document.getElementById("rechargeUrl").value,
+        minDeposit: document.getElementById("minDeposit").value,
+        telegram: document.getElementById("telegram").value
+    };
+
+    set(ref(db, "adminSettings/"), data)
+    .then(()=>{
+        alert("Data Saved Successfully ✅");
+    });
+};
+
+function loadData(){
+    get(ref(db, "adminSettings/")).then((snapshot)=>{
+        if(snapshot.exists()){
+            const d = snapshot.val();
+            document.getElementById("gameUrl").value = d.gameUrl || "";
+            document.getElementById("gameTitle").value = d.gameTitle || "";
+            document.getElementById("rechargeUrl").value = d.rechargeUrl || "";
+            document.getElementById("minDeposit").value = d.minDeposit || "";
+            document.getElementById("telegram").value = d.telegram || "";
+        }
+    });
+}
+
+loadData();
+
+</script>
+
+</body>
+</html>
